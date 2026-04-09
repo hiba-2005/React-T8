@@ -1,23 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import FetchData from "./FetchData";
+import AxiosData from "./AxiosData";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
+    <div className="app-container">
+      <header className="main-header">
+        <h1>TP 8 - Consommer une API avec React</h1>
         <p>
-          Edit <code>src/App.js</code> and save to reload.
+          Comparaison entre <strong>fetch()</strong> et <strong>axios</strong>
+          avec deux exemples différents et une présentation plus moderne.
         </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
       </header>
+
+      <main className="sections-wrapper">
+        <FetchData />
+        <AxiosData />
+      </main>
     </div>
   );
 }
