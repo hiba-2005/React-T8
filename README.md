@@ -1,70 +1,184 @@
-# Getting Started with Create React App
+# 📦 TP 8 – Consommer une API avec React (Fetch & Axios)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 🎯 Objectif du TP
 
-## Available Scripts
+Ce TP a pour objectif d’apprendre à **consommer une API dans React** en utilisant deux méthodes différentes :
 
-In the project directory, you can run:
+* `fetch()` (méthode native du navigateur)
+* `axios` (bibliothèque externe)
 
-### `npm start`
+Il permet également de :
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* Charger des données depuis Internet
+* Afficher dynamiquement des listes
+* Gérer les états (chargement, erreur)
+* Structurer proprement un projet React
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🛠️ Technologies utilisées
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+* React (Create React App)
+* JavaScript (ES6+)
+* CSS moderne (Flexbox + Grid)
+* Fetch API
+* Axios
+* API publique (JSONPlaceholder & RandomUser)
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 📁 Structure du projet
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+src/
+│
+├── App.js           # Composant principal
+├── FetchData.js     # Récupération avec fetch()
+├── AxiosData.js     # Récupération avec axios
+├── App.css          # Style de l’application
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## ⚙️ Installation
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 1. Créer le projet
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npx create-react-app tp-api
+cd tp-api
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 2. Installer axios
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install axios
+```
 
-## Learn More
+### 3. Lancer l’application
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## 🔹 Partie 1 : Fetch API
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 📌 Description
 
-### Analyzing the Bundle Size
+Le composant `FetchData.js` utilise `fetch()` pour récupérer des **albums** depuis l’API :
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```
+https://jsonplaceholder.typicode.com/albums
+```
 
-### Making a Progressive Web App
+### 🔧 Fonctionnement
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+* `useEffect()` → lance la requête au chargement
+* `fetch()` → récupère les données
+* `useState()` → stocke les albums
+* `map()` → affiche les résultats
 
-### Advanced Configuration
+### 📊 Affichage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Chaque album affiche :
 
-### Deployment
+* ID de l’album
+* Titre
+* ID utilisateur
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+## 🔹 Partie 2 : Axios
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 📌 Description
+
+Le composant `AxiosData.js` utilise **axios** pour récupérer des **profils utilisateurs** depuis :
+
+```
+https://randomuser.me/api/
+```
+
+### 🔧 Fonctionnement
+
+* `axios.get()` → récupère les données
+* `response.data.results` → contient les utilisateurs
+* `useState()` → stocke les profils
+* `map()` → affiche les cartes utilisateurs
+
+### 📊 Affichage
+
+Chaque profil affiche :
+
+* Photo
+* Nom
+* Email
+* Téléphone
+* Ville
+* Pays
+
+---
+
+
+
+
+---
+
+## 🎨 Design
+
+L’application utilise :
+
+* des cartes modernes
+* des couleurs dégradées
+* une grille responsive
+* des effets hover
+
+
+https://github.com/user-attachments/assets/55e83896-2335-46e5-a71a-5cce539d7fe5
+
+
+---
+
+## ⚖️ Différence entre fetch() et axios
+
+| fetch()                      | axios                    |
+| ---------------------------- | ------------------------ |
+| Intégré au navigateur        | Bibliothèque externe     |
+| Plus verbeux                 | Plus simple              |
+| Nécessite `response.json()`  | Données déjà accessibles |
+| Gestion manuelle des erreurs | Plus automatique         |
+
+---
+
+## 🔐 Aspects légaux
+
+Les données utilisées proviennent d’APIs publiques :
+
+* JSONPlaceholder → données fictives
+* RandomUser → profils générés automatiquement
+
+👉 Aucune donnée réelle n’est utilisée → respect de la vie privée.
+
+---
+
+## 🧠 Conclusion
+
+Ce TP m’a permis de :
+
+* Comprendre comment consommer une API avec React
+* Manipuler `fetch()` et `axios`
+* Gérer les états (loading, error)
+* Afficher des données dynamiques avec `map()`
+* Améliorer l’interface utilisateur avec du CSS moderne
+
+---
+
+## 🚀 Améliorations possibles
+
+* Ajouter une barre de recherche 🔍
+* Filtrer les utilisateurs par pays 🌍
+* Ajouter un mode sombre 🌙
+* Ajouter une pagination 📄
+
+---
